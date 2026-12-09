@@ -82,8 +82,33 @@ def rand(shape, seed=None):
     # TODO: return a LazyBuffer of uniform random floats in [0, 1) with given shape
     pass
 
-# Step 7 - lazybuffer_unary_e (not yet solved)
-# TODO: implement
+# Step 7 - lazybuffer_unary_e
+def e(self, op):
+    relu = lambda x: np.maximum(0, x)
+    log = lambda x: np.log(x)
+    exp = lambda x: np.exp(x)
+    srt = lambda x: np.sqrt(x)
+    sig = lambda x: 1/(1+np.exp(-x))
+    # TODO: apply a unary elementwise op (NEG, RELU, LOG, EXP, SQRT, SIGMOID)
+    num = op.value
+    match num:
+        case 1:
+            return LazyBuffer(self._np*(-1))
+        case 2:
+            return LazyBuffer(relu(self._np))
+        case 3:
+            return LazyBuffer(log(self._np))
+        case 4:
+            return LazyBuffer(exp(self._np))
+        case 5:
+            return LazyBuffer(srt(self._np))
+        case 6:
+            return LazyBuffer(sig(self._np))
+        case _:
+            return None
+    pass
+
+LazyBuffer.e = e
 
 # Step 8 - lazybuffer_binary_e (not yet solved)
 # TODO: implement
