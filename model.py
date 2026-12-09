@@ -105,7 +105,7 @@ def e(self, op):
         case 6:
             return LazyBuffer(sig(self._np))
         case _:
-            return None
+            raise ValueError()
     pass
 
 LazyBuffer.e = e
