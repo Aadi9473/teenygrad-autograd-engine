@@ -163,8 +163,20 @@ def permute(self, order):
     return LazyBuffer(out)
     pass
 
-# Step 13 - Function (not yet solved)
-# TODO: implement
+# Step 13 - Function
+class Function:
+    def __init__(self, *tensors):
+        # TODO: record needs_input_grad, requires_grad, and parents for backprop
+        self.needs_input_grad = [f.requires_grad for f in tensors]
+        if any(f is True for f in self.needs_input_grad):
+            self.requires_grad = True
+        elif None in self.needs_input_grad:
+            self.requires_grad = None
+        else:
+            self.requires_grad = False
+        if self.requires_grad is True:
+            self.parents = [f for f in tensors if f.requires_grad is True]
+        pass
 
 # Step 14 - function_forward_backward_stubs (not yet solved)
 # TODO: implement
