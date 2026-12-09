@@ -15,8 +15,23 @@ def prod(shape):
     return total
     pass
 
-# Step 2 - argsort (not yet solved)
-# TODO: implement
+# Step 2 - argsort
+def argsort(values):
+    # TODO: Return the indices that would sort values in ascending order.
+    n =  len(values)
+    indices = [i for i in range(n)]
+    for i in range(n-1):
+        swapped = False
+        for j in range(n-i-1):
+            if values[indices[j]] > values[indices[j+1]]:
+                temp = indices[j]
+                indices[j] = indices[j+1]
+                indices[j+1] = temp
+                swapped = True
+        if not swapped:
+            break
+    return indices
+    pass
 
 # Step 3 - make_op_enums (not yet solved)
 # TODO: implement
