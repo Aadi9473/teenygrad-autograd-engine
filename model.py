@@ -131,8 +131,14 @@ def lazybuffer_binary_e(self, op, other):
             raise ValueError()
     pass
 
-# Step 9 - lazybuffer_r (not yet solved)
-# TODO: implement
+# Step 9 - lazybuffer_r
+def r(self, op, axis):
+    # TODO: reduce the underlying array along axis (SUM or MAX), keeping reduced dims as size 1
+    name = getattr(op, 'name', None)
+    if name == 'SUM': out = self._np.sum(axis=axis, keepdims=True)
+    elif name == 'MAX': out = self._np.max(axis=axis, keepdims=True)
+    return LazyBuffer(out)    
+    pass
 
 # Step 10 - lazybuffer_reshape (not yet solved)
 # TODO: implement
