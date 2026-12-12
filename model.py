@@ -210,6 +210,7 @@ for _obj in list(globals().values()):
                 _k.apply = apply
 
 # Step 16 - Neg
+import numpy as np
 class Neg(Function):
     def forward(self, x):
         # TODO: return a LazyBuffer holding the elementwise negation of x
