@@ -359,8 +359,28 @@ class Mul(Function):
         return out
         pass
 
-# Step 25 - Div (not yet solved)
-# TODO: implement
+# Step 25 - Div
+class Div(Function):
+    def forward(self, x, y):
+        # TODO: divide LazyBuffer x by y and cache inputs for backward
+        _, BinaryOps, _, _ = make_op_enums()
+        self.x = x
+        self.y = y
+        return lazybuffer_binary_e(x, BinaryOps.DIV, y)
+        pass
+
+    def backward(self, grad_output):
+        # TODO: return gradients w.r.t. x and y via the quotient rule
+        if self.needs_input_grad[0]:
+            out = (LazyBuffer(grad_output._np / self.y._np))
+        else:
+            out = None
+        if self.needs_input_grad[1]:
+            out = (out, LazyBuffer(-grad_output._np * self.x._np / (self.y._np ** 2)))
+        else:
+            out = (out, None)
+        return out
+        pass
 
 # Step 26 - sum_function_forward (not yet solved)
 # TODO: implement
