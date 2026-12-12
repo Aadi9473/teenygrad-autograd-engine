@@ -313,8 +313,27 @@ class Add(Function):
         return out
         pass
 
-# Step 23 - Sub (not yet solved)
-# TODO: implement
+# Step 23 - Sub
+class Sub(Function):
+    def forward(self, x, y):
+        # TODO: return the elementwise sum of LazyBuffers x and y
+        _, BinaryOps, _, _ = make_op_enums()
+        return lazybuffer_binary_e(x, BinaryOps.SUB, y)
+        pass
+
+    def backward(self, grad_output):
+        UnaryOps, _, _, _ = make_op_enums()
+        # TODO: route grad_output to each input that requires a gradient
+        if self.needs_input_grad[0]:
+            out = grad_output
+        else:
+            out = None
+        if self.needs_input_grad[1]:
+            out = (out, grad_output.e(UnaryOps.NEG))
+        else:
+            out = (out, None)
+        return out
+        pass
 
 # Step 24 - Mul (not yet solved)
 # TODO: implement
