@@ -382,8 +382,15 @@ class Div(Function):
         return out
         pass
 
-# Step 26 - sum_function_forward (not yet solved)
-# TODO: implement
+# Step 26 - sum_function_forward
+class Sum(Function):
+    def forward(self, x, axis):
+        # TODO: Reduce x with ReduceOps.SUM over axis (keepdims) and cache shape/axis.
+        self.input_cache = x.shape
+        self.axis = axis
+        return LazyBuffer(x._np.sum(axis=axis, keepdims=True))
+
+        pass
 
 # Step 27 - sum_function_backward (not yet solved)
 # TODO: implement
