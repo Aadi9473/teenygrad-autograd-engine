@@ -401,8 +401,15 @@ def backward(self, grad_output):
     return LazyBuffer(g)
     pass
 
-# Step 28 - max_function_forward (not yet solved)
-# TODO: implement
+# Step 28 - max_function_forward
+class Max(Function):
+    def forward(self, x, axis):
+        # TODO: reduce x with the MAX reduce op along axis and cache for backward
+        self.cache_input = x
+        self.axis = axis
+        self.result = LazyBuffer(x._np.max(axis=axis, keepdims=True))
+        return self.result
+        pass
 
 # Step 29 - max_function_backward (not yet solved)
 # TODO: implement
