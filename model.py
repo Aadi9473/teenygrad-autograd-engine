@@ -392,8 +392,14 @@ class Sum(Function):
 
         pass
 
-# Step 27 - sum_function_backward (not yet solved)
-# TODO: implement
+# Step 27 - sum_function_backward
+def backward(self, grad_output):
+    # TODO: broadcast the summed gradient back to the original input shape
+    g = grad_output._np
+    g = np.broadcast_to(g, self.input_shape)
+    g = np.ascontiguousarray(g)
+    return LazyBuffer(g)
+    pass
 
 # Step 28 - max_function_forward (not yet solved)
 # TODO: implement
