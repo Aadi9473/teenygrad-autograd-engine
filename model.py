@@ -716,8 +716,54 @@ def bind_movement_tensor_methods():
         "permute": permute
     }
 
-# Step 44 - bind_reduce_tensor_methods (not yet solved)
-# TODO: implement
+# Step 44 - bind_reduce_tensor_methods
+def bind_reduce_tensor_methods():
+    # TODO: attach sum and max reduction methods to the Tensor class
+    def _axes(ndim, axis):
+        if axis is None:
+            return tuple(range(ndim))
+
+        if isinstance(axis, int):
+            return (axis % ndim,)
+
+        return tuple(a % ndim for a in axis)
+
+
+    def _np(self):
+        for attr in ("_np", "lazydata", "data", "buffer"):
+            if hasattr(self, attr):
+                buf = getattr(self, attr)
+
+                if isinstance(buf, np.ndarray):
+                    return buf
+
+                if hasattr(buf, "_np"):
+                    return buf._np
+
+        return np.array(self)
+
+
+    def sum(self, axis=None, keepdim=False):
+        arr = _np(self)
+        axes = _axes(arr.ndim, axis)
+
+        result = arr.sum(axis=axes, keepdims=keepdim)
+
+        return tensor_from_data(result.tolist())
+
+
+    def max(self, axis=None, keepdim=False):
+        arr = _np(self)
+        axes = _axes(arr.ndim, axis)
+
+        result = arr.max(axis=axes, keepdims=keepdim)
+
+        return tensor_from_data(result.tolist())
+
+
+    Tensor.sum = sum
+    Tensor.max = max
+    pass
 
 # Step 45 - tensor_mean (not yet solved)
 # TODO: implement
