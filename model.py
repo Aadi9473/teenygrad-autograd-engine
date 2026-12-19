@@ -587,8 +587,35 @@ def tensor_backward(tensor):
     return None
     pass
 
-# Step 40 - bind_unary_tensor_methods (not yet solved)
-# TODO: implement
+# Step 40 - bind_unary_tensor_methods
+def bind_unary_tensor_methods():
+    # TODO: map neg/relu/log/exp/sqrt/sigmoid names to callables using function_apply
+    def _make(F):
+        def function_apply(function_cls, *tensors):
+            ctx = function_cls()
+            ctx.parents = tensors
+
+            inputs = [t.data for t in tensors]
+            result = ctx.forward(*inputs)
+
+            requires_grad = any(t.requires_grad for t in tensors)
+            output = Tensor(result, requires_grad=requires_grad)
+            output._ctx = ctx if requires_grad else None   
+
+            return output
+        def method(t):
+            return function_apply(F, t)
+        return method
+    methods = {
+        'neg': _make(Neg),
+        'relu': _make(Relu),
+        'log': _make(Log),
+        'exp': _make(Exp),
+        'sqrt': _make(Sqrt),
+        'sigmoid': _make(Sigmoid)
+    }
+    return methods
+    pass
 
 # Step 41 - broadcasted (not yet solved)
 # TODO: implement
