@@ -659,8 +659,64 @@ def bind_binary_tensor_methods():
     Tensor.__truediv__ = div
     pass
 
-# Step 43 - bind_movement_tensor_methods (not yet solved)
-# TODO: implement
+# Step 43 - bind_movement_tensor_methods
+def bind_movement_tensor_methods():
+    Expand = type(
+        "Expand",
+        (Function,),
+        {
+            "forward": expand_function_forward,
+            "backward": expand_function_backward
+        }
+    )
+    permute_forward, permute_backward = permute_function_forward_backward()
+
+    Permute = type(
+        "Permute",
+        (Function,),
+        {
+            "forward": permute_forward,
+            "backward": permute_backward
+        }
+    )
+
+    def _get_buf(t):
+        for attr in ("lazydata", "data", "_lazydata"):
+            if hasattr(t, attr):
+                buf = getattr(t, attr)
+
+                if isinstance(buf, LazyBuffer):
+                    return buf
+
+                return LazyBuffer(buf)
+
+        raise AttributeError("Tensor has no underlying buffer")
+
+    def _wrap(out):
+        t = Tensor.__new__(Tensor)
+        t.lazydata = out
+        return t
+
+    def reshape(t, shape):
+        ctx = object.__new__(Reshape)
+        out = ctx.forward(_get_buf(t), shape=tuple(shape))
+        return _wrap(out)
+
+    def expand(t, shape):
+        ctx = object.__new__(Expand)
+        out = ctx.forward(_get_buf(t), shape=tuple(shape))
+        return _wrap(out)
+
+    def permute(t, order):
+        ctx = object.__new__(Permute)
+        out = ctx.forward(_get_buf(t), order=tuple(order))
+        return _wrap(out)
+
+    return {
+        "reshape": reshape,
+        "expand": expand,
+        "permute": permute
+    }
 
 # Step 44 - bind_reduce_tensor_methods (not yet solved)
 # TODO: implement
