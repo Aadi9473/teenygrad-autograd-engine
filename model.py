@@ -690,8 +690,6 @@ def bind_movement_tensor_methods():
 
                 return LazyBuffer(buf)
 
-        raise AttributeError("Tensor has no underlying buffer")
-
     def _wrap(out):
         t = Tensor.__new__(Tensor)
         t.lazydata = out
