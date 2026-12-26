@@ -869,8 +869,30 @@ class Linear:
         return [self.weight, self.bias]
         pass
 
-# Step 52 - MLP (not yet solved)
-# TODO: implement
+# Step 52 - MLP
+class MLP:
+    """Two-layer MLP: Linear -> relu -> Linear."""
+    def __init__(self, in_features, hidden, out_features, seed=None):
+        # TODO: build two Linear layers (in->hidden, hidden->out)
+        self.l1 = Linear(in_features, hidden, seed)
+        self.l2 = Linear(hidden, out_features, seed)
+        self.relu = bind_unary_tensor_methods()['relu']
+        pass
+
+    def __call__(self, x):
+        # TODO: apply first layer, relu, then second layer
+        if not isinstance(x, Tensor):
+            x = tensor_from_data(x)
+        x = self.l1(x)
+        x = self.relu(x)
+        x = self.l2(x)
+        return x
+        pass
+
+    def parameters(self):
+        # TODO: return combined parameter list of both layers
+        return self.l1.parameters() + self.l2.parameters()
+        pass
 
 # Step 53 - sgd_step (not yet solved)
 # TODO: implement
