@@ -894,8 +894,13 @@ class MLP:
         return self.l1.parameters() + self.l2.parameters()
         pass
 
-# Step 53 - sgd_step (not yet solved)
-# TODO: implement
+# Step 53 - sgd_step
+def sgd_step(parameters, learning_rate):
+    # TODO: Update each parameter in place by subtracting lr times its gradient.
+    
+    for tensor in parameters:
+        tensor.data = tensor.data._np - tensor.grad.data._np*learning_rate
+    pass
 
 # Step 54 - zero_grad (not yet solved)
 # TODO: implement
