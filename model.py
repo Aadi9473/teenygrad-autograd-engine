@@ -768,16 +768,7 @@ def bind_reduce_tensor_methods():
 # Step 45 - tensor_mean
 def tensor_mean(x, axis=None, keepdim=False):
     # TODO: sum x over axis then divide by the number of reduced elements
-    def _to_np(a):
-        for attr in ("lazydata", "data", "_lazydata", "buffer", "data"):
-            if hasattr(a, attr):
-                buf = getattr(a, attr)
-                if hasattr(buf, "_np"):
-                    return buf._np
-                if isinstance(buf, np.ndarray):
-                    return buf
- 
-    arr = _to_np(x)
+    arr = _np(x)
     out = arr.mean(axis=axis, keepdims=keepdim)
     return tensor_from_data(out)
     pass
@@ -822,8 +813,16 @@ def tensor_matmul_2d(a, b):
     return tensor_from_data(result)
     pass
 
-# Step 48 - tensor_softmax (not yet solved)
-# TODO: implement
+# Step 48 - tensor_softmax
+def tensor_softmax(x, axis=-1):
+    # TODO: turn logits into a probability distribution along the given axis
+    bind_reduce_tensor_methods()
+    bind_binary_tensor_methods()
+    methods = bind_unary_tensor_methods()
+    m = x.max(axis=axis, keepdim=True)
+    e = methods['exp'](x - m)
+    return e / e.sum(axis=axis, keepdim=True)
+    pass
 
 # Step 49 - tensor_log_softmax (not yet solved)
 # TODO: implement
