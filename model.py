@@ -799,6 +799,7 @@ def tensor_transpose(x, ax1=-2, ax2=-1):
     a2 = ax2 % n
     order = list(range(n))
     order[a2], order[a1] = order[a1], order[a2]
+    return x.permute(order)
     pass
 
 # Step 47 - tensor_matmul_2d (not yet solved)
