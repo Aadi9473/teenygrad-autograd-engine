@@ -884,10 +884,11 @@ class MLP:
         if not isinstance(x, Tensor):
             x = tensor_from_data(x)
         x = self.l1(x)
+        self.z1 = x
         x = self.relu(x)
+        self.h = x
         x = self.l2(x)
         return x
-        pass
 
     def parameters(self):
         # TODO: return combined parameter list of both layers
@@ -929,8 +930,60 @@ def accuracy(logits, labels):
     return np.mean(pred_labels == labels)
     pass
 
-# Step 57 - train_mlp (not yet solved)
-# TODO: implement
+# Step 57 - train_mlp
+def train_mlp(X, y, epochs=50, learning_rate=0.1, hidden=16, seed=0):
+    # TODO: build an MLP for X, y and run gradient descent, returning (model, loss_history)
+    X = np.asarray(X, dtype=np.float32)
+    y = np.asarray(y, dtype=np.int64).reshape(-1)
+
+    N, n_features = X.shape
+    n_classes = int(y.max()) + 1
+
+    model = MLP(n_features, hidden, n_classes, seed=seed)
+    params = model.parameters()
+    losses = []
+
+    for epoch in range(epochs):
+        zero_grad(params)
+
+        W1, b1, W2, b2 = [p.numpy() for p in params]
+
+        logits = model(X).numpy()
+        z1 = model.z1.numpy()
+        h = model.h.numpy()
+
+        loss = sparse_categorical_cross_entropy(
+            tensor_from_data(logits), y
+        )
+        losses.append(float(loss.numpy()))
+
+        shifted = logits - logits.max(axis=1, keepdims=True)
+        probs = np.exp(shifted)
+        probs /= probs.sum(axis=1, keepdims=True)
+
+        dlogits = probs
+        dlogits[np.arange(N), y] -= 1.0
+        dlogits /= N
+
+        dW2 = h.T @ dlogits
+        db2 = dlogits.sum(axis=0)
+
+        dh = dlogits @ W2.T
+        dz1 = dh * (z1 > 0)
+
+        dW1 = X.T @ dz1
+        db1 = dz1.sum(axis=0)
+
+        for p, g in zip(params, (dW1, db1, dW2, db2)):
+            p.grad = tensor_from_data(g)
+
+        sgd_step(params, lr)
+
+        for p in params:
+            p.data = p.numpy().astype(np.float32)
+
+    return model, losses
+    pass
 
 # Step 58 - evaluate_mlp (not yet solved)
 # TODO: implement
