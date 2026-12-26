@@ -838,8 +838,18 @@ def tensor_log_softmax(x, axis=-1):
     return result   
     pass
 
-# Step 50 - sparse_categorical_cross_entropy (not yet solved)
-# TODO: implement
+# Step 50 - sparse_categorical_cross_entropy
+def sparse_categorical_cross_entropy(logits, labels):
+    # TODO: mean negative log-probability of the correct class for each sample
+    if not isinstance(logits, Tensor):
+        logits = tensor_from_data(logits)
+    lp = tensor_log_softmax(logits, axis=-1).numpy().astype(np.float64)
+    labels = np.array(labels).flatten()
+    n = labels.shape[0]
+    result = lp[np.arange(n), labels]
+    result = result.mean()
+    return tensor_from_data(-result)
+    pass
 
 # Step 51 - Linear (not yet solved)
 # TODO: implement
