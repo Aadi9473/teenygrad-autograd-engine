@@ -902,8 +902,12 @@ def sgd_step(parameters, learning_rate):
         tensor.data = tensor.data._np - tensor.grad.data._np*learning_rate
     pass
 
-# Step 54 - zero_grad (not yet solved)
-# TODO: implement
+# Step 54 - zero_grad
+def zero_grad(parameters):
+    # TODO: reset each parameter's .grad to None before the next backward pass
+    for tensor in parameters:
+        tensor.grad = None
+    pass
 
 # Step 55 - make_toy_digit_dataset (not yet solved)
 # TODO: implement
