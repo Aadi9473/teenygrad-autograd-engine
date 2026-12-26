@@ -977,7 +977,7 @@ def train_mlp(X, y, epochs=50, learning_rate=0.1, hidden=16, seed=0):
         for p, g in zip(params, (dW1, db1, dW2, db2)):
             p.grad = tensor_from_data(g)
 
-        sgd_step(params, lr)
+        sgd_step(params, learning_rate)
 
         for p in params:
             p.data = p.numpy().astype(np.float32)
