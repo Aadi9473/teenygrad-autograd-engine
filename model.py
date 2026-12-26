@@ -834,7 +834,7 @@ def tensor_log_softmax(x, axis=-1):
     shift = x-m
     lse = methods['log'](methods['exp'](shift).sum(axis=axis, keepdim=True))
     result = shift - lse
-    result.data(result.data._np.astype(np.float64))
+    result.data = result.data._np.astype(np.float64)
     return result   
     pass
 
