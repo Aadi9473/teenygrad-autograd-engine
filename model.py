@@ -851,8 +851,23 @@ def sparse_categorical_cross_entropy(logits, labels):
     return tensor_from_data(-result)
     pass
 
-# Step 51 - Linear (not yet solved)
-# TODO: implement
+# Step 51 - Linear
+class Linear:
+    # TODO: build randn weight [in,out] and bias [out], call computes x @ W + b
+    def __init__(self, in_features, out_features, seed=None):
+        rng = np.random.RandomState(seed)
+        self.weight = tensor_from_data(rng.randn(in_features, out_features), requires_grad = True)
+        self.bias = tensor_from_data(rng.randn(out_features), requires_grad = True)
+        pass
+
+    def __call__(self, x):
+        bind_binary_tensor_methods()
+        return tensor_matmul_2d(x, self.weight) + self.bias 
+        pass
+
+    def parameters(self):
+        return [self.weight, self.bias]
+        pass
 
 # Step 52 - MLP (not yet solved)
 # TODO: implement
