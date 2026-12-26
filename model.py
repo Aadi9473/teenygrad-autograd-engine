@@ -802,8 +802,25 @@ def tensor_transpose(x, ax1=-2, ax2=-1):
     return x.permute(order)
     pass
 
-# Step 47 - tensor_matmul_2d (not yet solved)
-# TODO: implement
+# Step 47 - tensor_matmul_2d
+def tensor_matmul_2d(a, b):
+    # TODO: Compute a 2D matrix product using reshape, expand, mul, and sum.
+    def _to_np(x):
+        for attr in ("lazydata", "data", "_lazydata", "buffer", "data"):
+            if hasattr(x, attr):
+                buf = getattr(x, attr)
+                if hasattr(buf, "_np"):
+                    return buf._np
+                if isinstance(buf, np.ndarray):
+                    return buf
+    m, k = a.shape
+    _, n = b.shape
+    a3 = _to_np(a).reshape((m, k, 1))
+    b3 = _to_np(b).reshape((1, k, n))
+    prod = a3 * b3
+    result = prod.sum(axis=1)
+    return tensor_from_data(result)
+    pass
 
 # Step 48 - tensor_softmax (not yet solved)
 # TODO: implement
