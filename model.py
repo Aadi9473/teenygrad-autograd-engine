@@ -909,8 +909,16 @@ def zero_grad(parameters):
         tensor.grad = None
     pass
 
-# Step 55 - make_toy_digit_dataset (not yet solved)
-# TODO: implement
+# Step 55 - make_toy_digit_dataset
+def make_toy_digit_dataset(num_samples, seed=0):
+    # TODO: build N noisy samples around three flattened 3x3 digit prototypes
+    rng = np.random.RandomState(seed)
+    labels = (rng.randint(0,3,num_samples)).astype(np.int64)
+    classes = np.array([[0,1,0,1,0,1,0,1,0], [1,1,1,0,1,0,1,1,1], [1,0,1,1,1,1,1,0,1]], dtype = np.float32)
+    noise = (rng.randn(num_samples, 9)).astype(np.float32) * 0.1
+    x = classes[labels] + noise
+    return x, labels
+    pass
 
 # Step 56 - accuracy (not yet solved)
 # TODO: implement
