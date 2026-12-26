@@ -769,15 +769,32 @@ def bind_reduce_tensor_methods():
 def tensor_mean(x, axis=None, keepdim=False):
     # TODO: sum x over axis then divide by the number of reduced elements
     def _to_np(a):
-        return a.numpy()
-    
+        for attr in ("lazyydata", "data", "_lazydata", "buffer", "data"):
+            if hasattr(a, attr):
+                buf = getattr(a, attr)
+                if hasattr(buf, "_np"):
+                    return buf._np
+                if isinstance(buf, np.ndarray):
+                    return buf
+ 
     arr = _to_np(x)
     out = arr.mean(axis=axis, keepdims=keepdim)
     return tensor_from_data(out)
     pass
 
-# Step 46 - tensor_transpose (not yet solved)
-# TODO: implement
+# Step 46 - tensor_transpose
+def tensor_transpose(x, ax1=-2, ax2=-1):
+    # TODO: swap axes ax1 and ax2 of tensor x using a permutation
+    def _to_np(a):
+        for attr in ("lazyydata", "data", "_lazydata", "buffer", "data"):
+            if hasattr(self, attr):
+                buf = getattr(self, attr)
+                if hasattr(buf, "_np"):
+                    return buf._np
+                if isinstance(buf, np.ndarray):
+                    return buf
+    
+    pass
 
 # Step 47 - tensor_matmul_2d (not yet solved)
 # TODO: implement
